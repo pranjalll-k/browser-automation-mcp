@@ -1,0 +1,38 @@
+{
+  "name": "browser-automation-mcp",
+  "version": "1.0.0",
+  "description": "Browser automation MCP server for capturing screenshots - Bhindi Platform Integration Demo",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "browser-mcp": "./mcp-server.js"
+  },
+  "scripts": {
+    "test": "node test.js",
+    "snapshot": "node index.js",
+    "mcp": "node mcp-server-complete.js",
+    "start": "node mcp-http-server.js",
+    "http": "node mcp-http-server.js",
+    "dev": "node mcp-http-server.js"
+  },
+  "keywords": [
+    "puppeteer",
+    "screenshot",
+    "browser-automation",
+    "headless-browser",
+    "mcp",
+    "model-context-protocol",
+    "bhindi-platform"
+  ],
+  "author": "Pranjal Kumar - Bhindi Platform Demo",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "ngrok": "^5.0.0-beta.2",
+    "puppeteer": "^22.0.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}

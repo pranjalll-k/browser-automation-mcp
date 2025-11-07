@@ -1,0 +1,84 @@
+{
+  "testRun": {
+    "timestamp": "2025-11-07T12:25:42.003Z",
+    "targetUrl": "https://bhindi.io/",
+    "totalTests": 12,
+    "passedTests": 12,
+    "failedTests": 0,
+    "successRate": "100.0%"
+  },
+  "results": [
+    {
+      "test": "Basic Snapshot",
+      "success": true,
+      "details": "Captured to comprehensive-test-snapshots/bhindi_io__1920x1080_2025-11-07T12-24-22.png",
+      "timestamp": "2025-11-07T12:24:23.062Z"
+    },
+    {
+      "test": "Responsive Set",
+      "success": true,
+      "details": "7/7 viewports successful",
+      "timestamp": "2025-11-07T12:24:49.417Z"
+    },
+    {
+      "test": "PNG Format",
+      "success": true,
+      "details": "PNG capture successful",
+      "timestamp": "2025-11-07T12:24:54.122Z"
+    },
+    {
+      "test": "JPEG Format",
+      "success": true,
+      "details": "JPEG capture successful",
+      "timestamp": "2025-11-07T12:24:58.663Z"
+    },
+    {
+      "test": "Stealth Mode",
+      "success": true,
+      "details": "Stealth capture to comprehensive-test-snapshots/bhindi_io__1920x1080_2025-11-07T12-25-02.png",
+      "timestamp": "2025-11-07T12:25:03.463Z"
+    },
+    {
+      "test": "Full Page Capture",
+      "success": true,
+      "details": "Full page capture successful",
+      "timestamp": "2025-11-07T12:25:08.158Z"
+    },
+    {
+      "test": "Viewport Only Capture",
+      "success": true,
+      "details": "Viewport-only capture successful",
+      "timestamp": "2025-11-07T12:25:12.726Z"
+    },
+    {
+      "test": "Wait Time 500ms",
+      "success": true,
+      "details": "Capture with 500ms wait successful",
+      "timestamp": "2025-11-07T12:25:15.751Z"
+    },
+    {
+      "test": "Wait Time 1000ms",
+      "success": true,
+      "details": "Capture with 1000ms wait successful",
+      "timestamp": "2025-11-07T12:25:19.349Z"
+    },
+    {
+      "test": "Wait Time 3000ms",
+      "success": true,
+      "details": "Capture with 3000ms wait successful",
+      "timestamp": "2025-11-07T12:25:24.900Z"
+    },
+    {
+      "test": "Error Handling",
+      "success": true,
+      "details": "Correctly handled invalid URL error",
+      "timestamp": "2025-11-07T12:25:25.848Z"
+    },
+    {
+      "test": "Batch Processing",
+      "success": true,
+      "details": "4/4 captures successful",
+      "timestamp": "2025-11-07T12:25:41.947Z"
+    }
+  ]
+}

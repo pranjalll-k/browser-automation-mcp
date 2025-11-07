@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "mcp-http-server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "mcp-http-server.js"
+    }
+  ],
+  "functions": {
+    "mcp-http-server.js": {
+      "maxDuration": 30
+    }
+  }
+}
