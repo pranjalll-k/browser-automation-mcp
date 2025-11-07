@@ -16,7 +16,7 @@ A powerful browser automation tool built with Puppeteer that captures snapshots 
 - HTTP endpoints for easy integration
 - RESTful API with CORS support
 - ngrok tunneling for public access
-- Platform-ready for bhindi.io and similar services
+- Platform-ready for external MCP integrations
 
 **Stealth & Security**
 - Puppeteer-extra stealth plugin integration
@@ -61,13 +61,37 @@ await agent.captureSnapshot('https://example.com', {
 });
 ```
 
-### MCP Server
+## Quick Start
 
-Start the MCP HTTP server:
+### 1. Clone and Install
+
+```bash
+git clone https://github.com/pranjalll-k/browser-automation-mcp.git
+cd browser-automation-mcp
+npm install
+```
+
+### 2. Start the MCP Server
 
 ```bash
 node mcp-http-server.js
 ```
+
+The server will start on port 3000 and display:
+```
+MCP Browser Snapshot Server running on port 3000
+```
+
+### 3. Test the Server
+
+Verify the server is working:
+```bash
+curl http://localhost:3000/health
+```
+
+You should see: `{"status":"healthy","timestamp":"..."}`
+
+## Server Endpoints
 
 The server runs on port 3000 and provides the following endpoints:
 
@@ -162,23 +186,61 @@ The server fully implements the MCP specification with proper JSON-RPC 2.0 respo
 
 ## Public Access with ngrok
 
-For external platform integration:
+To make your local server accessible from external platforms:
 
+### Install ngrok
+```bash
+# macOS with Homebrew
+brew install ngrok
+
+# Or download from https://ngrok.com/download
+```
+
+### Create Public Tunnel
 1. Start the MCP server: `node mcp-http-server.js`
 2. In another terminal: `ngrok http 3000`
-3. Use the provided ngrok URL as your MCP endpoint
+3. Copy the HTTPS URL from ngrok output
 
-Example ngrok URL: `https://abc123.ngrok-free.app`
+Example ngrok output:
+```
+Forwarding  https://abc123.ngrok-free.app -> http://localhost:3000
+```
+
+Use the HTTPS URL (`https://abc123.ngrok-free.app`) as your public MCP endpoint.
 
 ## Testing
 
-Run comprehensive tests:
+### Run Comprehensive Tests
 
 ```bash
 node comprehensive-test.js
 ```
 
-The test suite covers:
+### Manual Testing
+
+Test screenshot capture:
+```bash
+curl -X POST http://localhost:3000/capture-screenshot \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://example.com",
+    "device": "desktop",
+    "stealth": true
+  }'
+```
+
+Test mobile capture:
+```bash
+curl -X POST http://localhost:3000/capture-screenshot \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://example.com",
+    "device": "mobile",
+    "stealth": true
+  }'
+```
+
+### Test Coverage
 - Basic screenshot functionality
 - Device simulation
 - Stealth mode operation
